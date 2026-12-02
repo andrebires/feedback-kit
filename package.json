@@ -1,0 +1,25 @@
+{
+  "name": "@andrebires/feedback-kit",
+  "version": "0.1.0",
+  "description": "An in-app feedback drawer for Preact: reports with a screenshot, a picked element, recent errors and requests, and the conversation being read.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./web/src/feedback.css"
+  ],
+  "exports": {
+    ".": "./web/src/index.ts",
+    "./feedback.css": "./web/src/feedback.css",
+    "./log": "./web/src/log.ts",
+    "./i18n": "./web/src/i18n.ts",
+    "./capture": "./web/src/capture.ts",
+    "./client": "./web/src/client.ts"
+  },
+  "files": [
+    "web/src",
+    "!web/src/*.test.ts"
+  ],
+  "peerDependencies": {
+    "preact": ">=10.19.0"
+  }
+}

@@ -71,7 +71,7 @@ and drop a random schema) and run `./scripts/verify.sh`.
 ## Web quick start (Vite)
 
 ```sh
-pnpm add @andrebires/feedback-kit preact
+pnpm add github:andrebires/feedback-kit#<commit> preact   # the repository root is the package
 ```
 
 ```tsx
