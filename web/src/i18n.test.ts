@@ -18,8 +18,8 @@ test("the Portuguese bundle has every key and the same placeholders as English",
 });
 
 test("a translator uses its bundle, English by default", () => {
-  assert.equal(translator()("ref", { ref: "FB-1" }), "Reference FB-1");
-  assert.equal(translator(ptBR)("ref", { ref: "FB-1" }), "Referência FB-1");
+  assert.equal(translator()("copy"), "Copy");
+  assert.equal(translator(ptBR)("copy"), "Copiar");
   assert.equal(messagesFor("pt-BR"), ptBR);
   assert.equal(messagesFor("pt"), ptBR);
   assert.equal(messagesFor("en-US"), en);

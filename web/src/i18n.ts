@@ -60,7 +60,9 @@ export const en = {
   "sent": "Thank you!",
   "sentLead": "We got your report.",
   "shotFailed": "The screenshot did not upload, but your report did.",
-  "ref": "Reference {ref}",
+  "refLabel": "Reference",
+  "copy": "Copy",
+  "copied": "Copied",
   "again": "Send another",
   "done": "Done",
 } as const;
@@ -133,7 +135,9 @@ export const ptBR: Messages = {
   "sent": "Obrigado!",
   "sentLead": "Recebemos o seu relato.",
   "shotFailed": "A imagem não subiu, mas o relato foi enviado.",
-  "ref": "Referência {ref}",
+  "refLabel": "Referência",
+  "copy": "Copiar",
+  "copied": "Copiado",
   "again": "Enviar outro",
   "done": "Pronto",
 };
