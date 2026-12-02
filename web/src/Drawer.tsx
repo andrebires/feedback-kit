@@ -120,6 +120,7 @@ export function Drawer(props: DrawerProps): JSX.Element {
   const [hidden, setHidden] = useState<"" | "picking" | "capturing">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
   const [sent, setSent] = useState<{ ref: string; shotFailed: boolean } | null>(null);
   const [details, setDetails] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -248,6 +249,17 @@ export function Drawer(props: DrawerProps): JSX.Element {
         ? t("ctx.conversationOne")
         : t("ctx.conversationMany", { n: props.conversationCount });
 
+  /** Copies the reference; where the clipboard is blocked the chip stays selectable by hand. */
+  const copyRef = async (ref: string) => {
+    try {
+      await navigator.clipboard.writeText(ref);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const body = sent ? (
     <div class="fb-sent">
       <span class="fb-sent__mark">
@@ -256,7 +268,13 @@ export function Drawer(props: DrawerProps): JSX.Element {
       <h3>{t("sent")}</h3>
       <p>{t("sentLead")}</p>
       {sent.shotFailed && <p class="fb-help">{t("shotFailed")}</p>}
-      <p class="fb-help">{t("ref", { ref: sent.ref })}</p>
+      <div class="fb-ref">
+        <span class="fb-help">{t("refLabel")}</span>
+        <code class="fb-ref__code">{sent.ref}</code>
+        <button type="button" class="fb-btn fb-btn--small fb-copy" onClick={() => void copyRef(sent.ref)}>
+          {copied ? t("copied") : t("copy")}
+        </button>
+      </div>
     </div>
   ) : (
     <>
@@ -273,7 +291,7 @@ export function Drawer(props: DrawerProps): JSX.Element {
           {KINDS.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={kind === k} disabled={busy} onClick={() => setKind(k)}>
               <Icon name={KIND_ICON[k]} size={17} />
-              {t(`kind.${k}`)}
+              <span>{t(`kind.${k}`)}</span>
             </button>
           ))}
         </div>

@@ -112,7 +112,7 @@ Only ids go to the server (`conversationId`, `pointedMessageId`); your
 
 All styles are `fb-*` classes with `--fb-*` custom properties and neutral
 fallbacks: `--fb-bg`, `--fb-surface`, `--fb-text`, `--fb-muted`,
-`--fb-border`, `--fb-accent`, `--fb-accent-text`, `--fb-danger`,
+`--fb-border`, `--fb-accent`, `--fb-accent-text`, `--fb-focus` (the field focus ring, default the accent), `--fb-surface-2` (the reference chip, default the surface), `--fb-danger`,
 `--fb-radius`, `--fb-radius-sm`, `--fb-font`, `--fb-shadow`, `--fb-z`,
 `--fb-scrim`, `--fb-button-bottom`, `--fb-button-right`.
 
